@@ -12,12 +12,11 @@ var socket = io(namespace, {
   transports: ['websocket', 'polling']
 });
 
-var bg1 = document.getElementById('background-stats-1');
-var bg2 = document.getElementById('background-stats-2');
-
 app.controller('statsCtrl', function($scope) {
-  $scope.aPercent = 50;
-  $scope.bPercent = 50;
+  $scope.aPercent = 0;
+  $scope.bPercent = 0;
+  $scope.aVotes = 0;
+  $scope.bVotes = 0;
 
   var updateScores = function() {
     socket.on('scores', function (json) {
@@ -26,19 +25,18 @@ app.controller('statsCtrl', function($scope) {
       var b = parseInt(data.b || 0);
 
       var percentages = getPercentages(a, b);
-      bg1.style.width = percentages.a + "%";
-      bg2.style.width = percentages.b + "%";
 
       $scope.$apply(function () {
         $scope.aPercent = percentages.a;
         $scope.bPercent = percentages.b;
+        $scope.aVotes = a;
+        $scope.bVotes = b;
         $scope.total = a + b;
       });
     });
   };
 
   var init = function() {
-    document.body.style.opacity = 1;
     updateScores();
   };
 
@@ -53,5 +51,5 @@ function getPercentages(a, b) {
     var percA = Math.round(a / (a + b) * 100);
     return { a: percA, b: 100 - percA };
   }
-  return { a: 50, b: 50 };
+  return { a: 0, b: 0 };
 }

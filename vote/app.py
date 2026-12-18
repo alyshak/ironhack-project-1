@@ -13,6 +13,7 @@ voting_mode = os.getenv('VOTING_MODE') or 'every-click'
 if voting_mode not in ('every-click', 'one-per-voter'):
     raise ValueError(f"VOTING_MODE must be 'every-click' or 'one-per-voter', got '{voting_mode}'")
 redis_host = os.getenv('REDIS_HOST', 'redis')  # Default to 'redis' for compatibility
+redis_password = os.getenv('REDIS_PASSWORD')
 redis_port = int(os.getenv('REDIS_PORT', 6379))  # Default Redis port is 6379
 hostname = socket.gethostname()
 
@@ -25,7 +26,7 @@ app.logger.setLevel(logging.INFO)
 
 def get_redis():
     if not hasattr(g, 'redis'):
-        g.redis = Redis(host=redis_host, port=redis_port, db=0, socket_timeout=5)
+        g.redis = Redis(host=redis_host, port=redis_port, db=0, password=redis_password, socket_timeout=5)
     return g.redis
 
 @app.route("/", methods=['POST','GET'])

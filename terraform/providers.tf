@@ -1,5 +1,11 @@
 # DONE FOR YOU: the providers, your handle and the tags. Do not remove the tags: verify-teardown.sh finds your resources by them.
 terraform {
+    backend "s3" {
+    bucket       = "votingapp-tfstate-alisha-686699774218"
+    key          = "votingapp/terraform.tfstate"
+    region       = "us-east-1"
+    use_lockfile = true
+  }
   required_version = ">= 1.10"
   required_providers {
     aws      = { source = "hashicorp/aws", version = "~> 6.0" }

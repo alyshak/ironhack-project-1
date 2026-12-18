@@ -1,129 +1,105 @@
-@import url(//fonts.googleapis.com/css?family=Open+Sans:400,700,600);
-
-*{
-  box-sizing:border-box;
+* {
+  box-sizing: border-box;
 }
-html,body{
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
   margin: 0;
-  padding: 0;
-  background-color: #F7F8F9;
-  height: 100vh;
-  font-family: 'Open Sans';
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background:
+    radial-gradient(ellipse at 22% 40%, #24183e, transparent 46%),
+    radial-gradient(ellipse at 78% 55%, #102e37, transparent 46%),
+    #0b0d16;
+  color: #f5f2ff;
+  font-family: system-ui, sans-serif;
 }
 
-button{
-  border-radius: 0;
-  width: 100%;
-  height: 50%;
+main {
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 4vw, 48px);
 }
 
-button[type="submit"] {
-  -webkit-appearance:none; -webkit-border-radius:0;
+#choice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(8px, 3vw, 36px);
+  width: min(100%, 700px);
 }
 
-button i{
-  float: right;
-  padding-right: 30px;
-  margin-top: 3px;
-}
-
-button.a{
-  background-color: #1aaaf8;
-}
-
-button.b{
-  background-color: #00cbca;
-}
-
-#tip{
-  text-align: left;
-  color: #c0c9ce;
-  font-size: 14px;
-}
-
-#hostname{
-  position: absolute;
-  bottom: 100px;
-  right: 0;
-  left: 0;
-  color: #8f9ea8;
-  font-size: 24px;
-}
-
-#content-container{
-  z-index: 2;
+#choice button {
   position: relative;
-  margin: 0 auto;
-  display: table;
-  padding: 10px;
-  max-width: 940px;
-  height: 100%;
-}
-#content-container-center{
-  display: table-cell;
-  text-align: center;
-}
-
-#content-container-center h3{
-  color: #254356;
-}
-
-#choice{
-  transition: all 300ms linear;
-  line-height: 1.3em;
-  display: inline;
-  vertical-align: middle;
-  font-size: 3em;
-}
-#choice a{
-  text-decoration:none;
-}
-#choice a:hover, #choice a:focus{
-  outline:0;
-  text-decoration:underline;
+  display: grid;
+  place-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 8px;
+  overflow-wrap: anywhere;
+  border: 1px solid rgb(var(--glow) / 0.4);
+  border-radius: clamp(12px, 2vw, 24px);
+  background: linear-gradient(145deg, rgb(var(--glow) / 0.17), rgb(255 255 255 / 0.04));
+  box-shadow: inset 0 1px rgb(255 255 255 / 0.16), 0 16px 40px rgb(0 0 0 / 0.24);
+  backdrop-filter: blur(16px);
+  color: inherit;
+  font: inherit;
+  font-size: clamp(1.15rem, 5vw, 3.5rem);
+  font-weight: 750;
+  cursor: pointer;
+  transition: box-shadow 180ms ease, border-color 180ms ease;
 }
 
-#choice button{
-  display: block;
-  height: 80px;
-  width: 330px;
-  border: none;
-  color: white;
-  text-transform: uppercase;
-  font-size:18px;
+.a {
+  --glow: 190 135 255;
+}
+
+.b {
+  --glow: 88 232 219;
+}
+
+#choice button:enabled:hover,
+#choice button:focus-visible,
+#choice button:disabled {
+  border-color: rgb(var(--glow) / 0.9);
+  box-shadow: inset 0 1px rgb(255 255 255 / 0.22), 0 0 32px rgb(var(--glow) / 0.42);
+}
+
+#choice button:focus-visible {
+  outline: 2px solid rgb(var(--glow));
+  outline-offset: 4px;
+}
+
+#choice button:disabled {
+  cursor: default;
+}
+
+.selected {
+  position: absolute;
+  inset: auto 0 12% 0;
+  color: rgb(var(--glow));
+  font-size: clamp(0.625rem, 1.6vw, 0.8rem);
+}
+
+.versus {
+  color: #bdb8d3;
+  font-size: clamp(0.75rem, 2vw, 1rem);
   font-weight: 700;
-  margin-top: 10px;
-  margin-bottom: 10px;
-  text-align: left;
-  padding-left: 50px;
+  letter-spacing: 0.1em;
 }
 
-#choice button.a:hover{
-  background-color: #1488c6;
+footer {
+  padding: 0 12px 16px;
+  color: #b5b2c7;
+  font-size: 0.625rem;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
-#choice button.b:hover{
-  background-color: #00a2a1;
-}
-
-#choice button.a:focus{
-  background-color: #1488c6;
-}
-
-#choice button.b:focus{
-  background-color: #00a2a1;
-}
-
-#background-stats{
-  z-index:1;
-  height:100%;
-  width:100%;
-  position:absolute;
-}
-#background-stats div{
-  transition: width 400ms ease-in-out;
-  display:inline-block;
-  margin-bottom:-4px;
-  width:50%;
-  height:100%;
+@media (prefers-reduced-motion: reduce) {
+  #choice button {
+    transition: none;
+  }
 }

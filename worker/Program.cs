@@ -26,6 +26,7 @@ namespace Worker
                 var dbName = Environment.GetEnvironmentVariable("DB_NAME") ?? "postgres";
                 
                 var redisHost = Environment.GetEnvironmentVariable("REDIS_HOST") ?? "redis";
+                var redisPassword = Environment.GetEnvironmentVariable("REDIS_PASSWORD");
                 var votingMode = Environment.GetEnvironmentVariable("VOTING_MODE");
                 if (string.IsNullOrEmpty(votingMode))
                 {
@@ -67,7 +68,7 @@ namespace Worker
                         if (redisStale)
                         {
                             DisposeQuietly(redisConn);
-                            redisConn = OpenRedisConnection(redisConnectionString);
+                            redisConn = OpenRedisConnection(redisConnectionString, redisPassword);
                             redis = redisConn.GetDatabase();
                             redisStale = false;
                         }
@@ -220,7 +221,7 @@ namespace Worker
             return connection;
         }
 
-        private static ConnectionMultiplexer OpenRedisConnection(string hostname)
+        private static ConnectionMultiplexer OpenRedisConnection(string hostname, string? password)
         {
             while (true)
             {
@@ -230,8 +231,16 @@ namespace Worker
                     var ipAddress = GetIp(hostname);
                     Console.WriteLine($"Found redis at {ipAddress}");
                     Console.Error.WriteLine("Connecting to redis");
-                    return ConnectionMultiplexer.Connect(ipAddress);
-                }
+                    var options = new ConfigurationOptions();
+                        options.EndPoints.Add(ipAddress, 6379);
+
+                        if (!string.IsNullOrEmpty(password))
+                        {
+                            options.Password = password;
+                        }
+
+                        return ConnectionMultiplexer.Connect(options);
+                    }
                 catch (Exception ex) when (ex is RedisConnectionException || ex is SocketException || ex is InvalidOperationException)
                 {
                     Console.Error.WriteLine("Waiting for redis");

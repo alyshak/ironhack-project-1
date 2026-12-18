@@ -5,3 +5,8 @@ variable "region" {
   type        = string
   default     = "us-east-1"
 }
+
+variable "my_ip_cidr" {
+  description = "Approved public IPv4 address for SSH, with a /32 suffix"
+  type        = string
+}
